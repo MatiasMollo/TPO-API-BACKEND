@@ -8,20 +8,20 @@ import { ObraSocial } from "./ObraSocial.js";
 import { CitaHistorico } from "./CitaHistorico.js";
 
 // Relaciones
-Usuario.hasMany(Cita, { foreignKey: 'usuario_id' });
-Cita.belongsTo(Usuario, { foreignKey: 'usuario_id' });
+Usuario.hasMany(Cita, { foreignKey: 'usuario_id', onDelete: 'CASCADE'});
+Cita.belongsTo(Usuario, { foreignKey: 'usuario_id', onDelete: 'CASCADE'});
 
-ObraSocial.hasMany(Cita, { foreignKey: 'obra_social_id' });
-Cita.belongsTo(ObraSocial, { foreignKey: 'obra_social_id' });
+ObraSocial.hasMany(Cita, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
+Cita.belongsTo(ObraSocial, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
 
-Cita.hasMany(CitaHistorico, { foreignKey: 'cita_id' });
-CitaHistorico.belongsTo(Cita, { foreignKey: 'cita_id' });
+Cita.hasMany(CitaHistorico, { foreignKey: 'cita_id', onDelete: 'CASCADE'});
+CitaHistorico.belongsTo(Cita, { foreignKey: 'cita_id', onDelete: 'CASCADE'});
 
-Permiso.belongsToMany(Accion, { through: PermisoAccion });
-Accion.belongsToMany(Permiso, { through: PermisoAccion });
+Permiso.belongsToMany(Accion, { through: PermisoAccion, onDelete: 'CASCADE'});
+Accion.belongsToMany(Permiso, { through: PermisoAccion, onDelete: 'CASCADE'});
 
-Permiso.hasMany(Usuario, { foreignKey: 'permiso_id' });
-Usuario.belongsTo(Permiso, { foreignKey: 'permiso_id' });
+Permiso.hasMany(Usuario, { foreignKey: 'permiso_id', onDelete: 'CASCADE'});
+Usuario.belongsTo(Permiso, { foreignKey: 'permiso_id', onDelete: 'CASCADE'});
 
 // Exportar modelos a la DB
 export const syncModels = async () => {
