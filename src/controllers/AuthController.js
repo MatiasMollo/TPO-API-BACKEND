@@ -3,8 +3,20 @@ import { Usuario } from '../models/Usuario.js';
 import bcrypt from 'bcrypt';
 
 
-export const register = (req,res) => {
-    const {email, password} = req.body;
+export const register = async (req,res) => {
+    const {email, password, nombre, apellido} = req.body;
+
+    const usuario = await Usuario.findOne({where:{email}});
+    if(usuario) return res.status(400).json({message: "Este usuario ya se encuentra registrado"})
+
+    const hashed_password = await bcrypt.hash(password,10)
+    
+    await Usuario.create({
+        email,
+        password: hashed_password,
+        nombre,
+        apellido, 
+    })
 
     return res.status(201).json({
         message: 'Usuario registrado correctamente',
@@ -14,10 +26,6 @@ export const register = (req,res) => {
 
 export const login = async (req,res) => {
     const {email, password} = req.body
-
-    if (!email || !password) {
-        return res.status(400).json({ message: 'Faltan datos' });
-    }
 
     const usuario = await Usuario.findOne({where:{email}})
     if(!usuario) return res.status(400).json({message: "No se encontró el usuario"});
