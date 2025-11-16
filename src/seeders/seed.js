@@ -3,6 +3,10 @@ import { Permiso } from "../models/Permiso.js";
 import { Accion } from "../models/Accion.js";
 import { PermisoAccion } from "../models/PermisoAccion.js";
 import { Usuario } from "../models/Usuario.js";
+import { Cita } from "../models/Cita.js";
+import { ObraSocial } from "../models/ObraSocial.js";
+import { Cliente } from "../models/Cliente.js";
+
 import bcrypt from "bcrypt";
 
 async function seedDatabase() {
@@ -51,6 +55,10 @@ async function seedDatabase() {
       password: passwordHash,
       permiso_id: adminPermiso.id,
     });
+
+    await ObraSocial.create({
+      nombre: 'OSDE'
+    })
 
     console.log("Usuario administrador creado con éxito");
     console.log("Base de datos inicializada correctamente");
