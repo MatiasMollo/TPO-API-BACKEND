@@ -5,17 +5,14 @@ import { Accion } from "./Accion.js";
 import { PermisoAccion } from "./PermisoAccion.js";
 import { Cita } from "./Cita.js";
 import { ObraSocial } from "./ObraSocial.js";
-import { CitaHistorico } from "./CitaHistorico.js";
+import { Cliente } from './Cliente.js';
 
 // Relaciones
-Usuario.hasMany(Cita, { foreignKey: 'usuario_id', onDelete: 'CASCADE'});
-Cita.belongsTo(Usuario, { foreignKey: 'usuario_id', onDelete: 'CASCADE'});
+Cliente.hasMany(Cita, { foreignKey: 'usuario_id', onDelete: 'CASCADE'});
+Cita.belongsTo(Cliente, { foreignKey: 'usuario_id', onDelete: 'CASCADE'});
 
-ObraSocial.hasMany(Cita, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
-Cita.belongsTo(ObraSocial, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
-
-Cita.hasMany(CitaHistorico, { foreignKey: 'cita_id', onDelete: 'CASCADE'});
-CitaHistorico.belongsTo(Cita, { foreignKey: 'cita_id', onDelete: 'CASCADE'});
+ObraSocial.hasMany(Cliente, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
+Cliente.belongsTo(ObraSocial, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
 
 Permiso.belongsToMany(Accion, { through: PermisoAccion, onDelete: 'CASCADE'});
 Accion.belongsToMany(Permiso, { through: PermisoAccion, onDelete: 'CASCADE'});
