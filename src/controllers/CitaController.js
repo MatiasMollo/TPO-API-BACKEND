@@ -2,7 +2,6 @@ import { Cliente } from '../models/Cliente.js';
 import { Cita } from '../models/Cita.js'
 
 
-//  Exportar todas las citas y hacer uno con búsqueda
 export const getCitas = async (req, res) => {
     let filtros = {};
 
@@ -40,4 +39,30 @@ export const storeCita = async (req,res) => {
     })
 
     return res.status(200).json({cita});
+}
+
+export const confirmCita = async (req, res) => {
+    const {id} = req.params;
+    const cita = await Cita.findOne({where:{id}});
+
+    if(cita.estado != 'pendiente')
+        return res.status(400).json({error: "La cita no puede confirmarse debido a su estado"})
+
+    cita.estado = 'confirmado';
+    await cita.save()
+
+    return res.status(200).json({cita})
+}
+
+export const cancelCita = async (req, res) => {
+    const {id} = req.params;
+    const cita = await Cita.findOne({where:{id}});
+
+    if(cita.estado == 'cancelado')
+        return res.status(400).json({error: "La cita ya está cancelada"})
+
+    cita.estado = 'cancelado';
+    await cita.save()
+    
+    return res.status(200).json({cita})
 }

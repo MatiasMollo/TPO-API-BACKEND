@@ -1,6 +1,6 @@
 import express from 'express'
-import router from '../routes/routes.js'
 import dotenv from 'dotenv'
+import router from '../routes/index.js';
 
 dotenv.config() // Carga de variables de sesión
 

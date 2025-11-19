@@ -1,4 +1,5 @@
 import { body, validationResult } from "express-validator";
+import { Cita } from "../models/Cita.js";
 
 class CitaRequest
 {
@@ -10,8 +11,7 @@ class CitaRequest
             .customSanitizer((fechaStr, { req }) => {
                 // parsear como fecha LOCAL (medianoche local)
                 const [y, m, d] = fechaStr.split('-').map(Number);
-                const fechaLocal = new Date(y, m - 1, d); // m-1 porque el constructor usa 0..11
-                // guardar también en un campo auxiliar si lo necesitás
+                const fechaLocal = new Date(y, m - 1, d);
                 req.body._fechaLocal = fechaLocal;
                 return fechaLocal;
             }),
@@ -45,8 +45,7 @@ class CitaRequest
             .customSanitizer((fechaStr, { req }) => {
                 // parsear como fecha LOCAL (medianoche local)
                 const [y, m, d] = fechaStr.split('-').map(Number);
-                const fechaLocal = new Date(y, m - 1, d); // m-1 porque el constructor usa 0..11
-                // guardar también en un campo auxiliar si lo necesitás
+                const fechaLocal = new Date(y, m - 1, d);
                 req.body._fechaLocal = fechaLocal;
                 return fechaLocal;
             })
@@ -72,7 +71,6 @@ class CitaRequest
                 // obtener la fecha parseada por el custom de 'fecha' (si existe)
                 let fecha = req.body.fecha;
                 if (!fecha || isNaN(fecha.getTime())) {
-                    // dejar que la validación de 'fecha' maneje este error
                     return true;
                 }
 
@@ -83,7 +81,6 @@ class CitaRequest
                     fecha.getUTCDate() === hoy.getDate()
                 ) {
                     const [hh, mm] = hora.split(':').map(Number);
-                    // construir datetime local con la hora proporcionada
                     const fechaConHora = new Date(fecha.getUTCFullYear(), fecha.getUTCMonth(), fecha.getUTCDate(), hh, mm, 0, 0);
                     if (fechaConHora.getTime() <= Date.now()) {
                         throw new Error('Para la fecha de hoy, la hora debe ser posterior a la hora actual');
@@ -102,5 +99,34 @@ class CitaRequest
             next();
         }
     ];
+
+    static confirm = [
+        async (req,res,next) => {
+            const citaExists = await existsCita(req);
+            if(!citaExists) return res.status(404).json({error: "La cita no existe"})
+            next();
+        }
+    ]
+
+    static cancel = [
+        async (req,res,next) => {
+            const citaExists = await existsCita(req);
+            if(!citaExists) return res.status(404).json({error: "La cita no existe"})
+            next();
+        }
+    ]
 }
+
+/**
+ * Verifica que exista la cita en la DB
+ * @param req 
+ * @returns 
+ */
+const existsCita = async (req) => {
+    const {id} = req.params;
+    const cita = await Cita.findOne({where:{id}});
+
+    return cita !== null;
+}
+
 export default CitaRequest
