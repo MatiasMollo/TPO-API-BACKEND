@@ -6,5 +6,7 @@ export const ObraSocial = sequelize.define('ObraSocial', {
     nombre: { type: DataTypes.STRING, allowNull: false },
 }, {
     tableName: 'obras_sociales',
-    timestamps: false,
+    timestamps: true,
+    paranoid: true, // Habilita borrado lógico (softDelete)
+    deletedAt: 'deletedAt'
 });
