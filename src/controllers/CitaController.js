@@ -9,6 +9,7 @@ export const getCitas = async (req, res) => {
         if(req.body.fecha) filtros.fecha = req.body.fecha;
         if(req.body.estado) filtros.estado = req.body.estado;
         if(req.body.hora) filtros.hora = req.body.hora
+        if(req.body.id) filtros.id = req.body.id
     }
 
     const citas = await Cita.findAll({where:filtros})

@@ -28,7 +28,7 @@ export const login = async (req,res) => {
     const {email, password} = req.body
 
     const usuario = await Usuario.findOne({where:{email}})
-    if(!usuario) return res.status(400).json({message: "No se encontró el usuario"});
+    if(!usuario) return res.status(400).json({message: "Credenciales inválidas"});
 
     const passwordMatch = await bcrypt.compare(password, usuario.password)
     if (passwordMatch) {
