@@ -1,5 +1,6 @@
 import { Cliente } from '../models/Cliente.js';
 import { Cita } from '../models/Cita.js'
+import { sendCitaCancelled, sendCitaConfirmed, sendCitaReceived } from '../utils/citas.js';
 
 
 export const getCitas = async (req, res) => {
@@ -38,6 +39,7 @@ export const storeCita = async (req,res) => {
         cliente_id: cliente.id,
         motivo: motivo ?? '',
     })
+    await sendCitaReceived(cita);
 
     return res.status(200).json({cita});
 }
@@ -51,6 +53,7 @@ export const confirmCita = async (req, res) => {
 
     cita.estado = 'confirmado';
     await cita.save()
+    await sendCitaConfirmed(cita)
 
     return res.status(200).json({cita})
 }
@@ -64,6 +67,7 @@ export const cancelCita = async (req, res) => {
 
     cita.estado = 'cancelado';
     await cita.save()
+    await sendCitaCancelled(cita)
     
     return res.status(200).json({cita})
 }

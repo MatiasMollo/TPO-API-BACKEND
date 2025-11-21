@@ -34,8 +34,7 @@ class CitaRequest
             .isNumeric().withMessage("El teléfono debe ser numérico"),
 
         body('email')
-            .isEmail().withMessage("El email es inválido")
-            .normalizeEmail(),
+            .isEmail().withMessage("El email es inválido"),
 
         body('obra_social')
             .isNumeric().withMessage("La obra social es inválida"),
