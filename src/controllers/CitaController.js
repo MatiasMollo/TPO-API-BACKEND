@@ -5,11 +5,11 @@ import { Cita } from '../models/Cita.js'
 export const getCitas = async (req, res) => {
     let filtros = {};
 
-    if(req.body){
-        if(req.body.fecha) filtros.fecha = req.body.fecha;
-        if(req.body.estado) filtros.estado = req.body.estado;
-        if(req.body.hora) filtros.hora = req.body.hora
-        if(req.body.id) filtros.id = req.body.id
+    if(req.query){
+        if(req.query.fecha) filtros.fecha = req.query.fecha;
+        if(req.query.estado) filtros.estado = req.query.estado;
+        if(req.query.hora) filtros.hora = req.query.hora
+        if(req.query.id) filtros.id = req.query.id
     }
 
     const citas = await Cita.findAll({where:filtros})
