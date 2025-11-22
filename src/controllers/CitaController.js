@@ -31,7 +31,13 @@ export const getCitas = async (req, res) => {
     }
 
     const options = {where:filtros}
-    if(includeClientData) options.include = [{model: Cliente, as: 'cliente'}]
+    if (includeClientData) {
+        options.include = [{
+            model: Cliente,
+            as: 'cliente',
+            ...(req.query.nombre ? { where: { nombre: req.query.nombre } } : {})
+        }];
+    }
 
     const citas = await Cita.findAll(options)
 
