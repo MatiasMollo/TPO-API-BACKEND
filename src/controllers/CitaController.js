@@ -1,6 +1,6 @@
 import { Cliente } from '../models/Cliente.js';
 import { Cita } from '../models/Cita.js'
-import { sendCitaCancelled, sendCitaConfirmed, sendCitaReceived } from '../utils/citas.js';
+import { combineDateAndTime, sendCitaCancelled, sendCitaConfirmed, sendCitaReceived } from '../utils/citas.js';
 
 
 export const getCitas = async (req, res) => {
@@ -62,8 +62,10 @@ export const cancelCita = async (req, res) => {
     const {id} = req.params;
     const cita = await Cita.findOne({where:{id}});
 
-    if(cita.estado == 'cancelado')
-        return res.status(400).json({error: "La cita ya está cancelada"})
+    let fechaCita = combineDateAndTime(cita.fecha, cita.hora)
+
+    if(cita.estado == 'cancelado' || fechaCita.getTime() < Date.now())
+        return res.status(400).json({error: "La cita no puede cancelarse"})
 
     cita.estado = 'cancelado';
     await cita.save()

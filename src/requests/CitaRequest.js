@@ -74,12 +74,15 @@ class CitaRequest
                 }
 
                 const hoy = new Date();
+                const [hh, mm] = hora.split(':').map(Number);
+                if(hh < 0 || hh >= 24 || mm < 0 || mm >= 60)
+                    throw new Error('Hora inválida');
+
                 if (
                     fecha.getUTCFullYear() === hoy.getFullYear() &&
                     fecha.getUTCMonth() === hoy.getMonth() &&
                     fecha.getUTCDate() === hoy.getDate()
                 ) {
-                    const [hh, mm] = hora.split(':').map(Number);
                     const fechaConHora = new Date(fecha.getUTCFullYear(), fecha.getUTCMonth(), fecha.getUTCDate(), hh, mm, 0, 0);
                     if (fechaConHora.getTime() <= Date.now()) {
                         throw new Error('Para la fecha de hoy, la hora debe ser posterior a la hora actual');
