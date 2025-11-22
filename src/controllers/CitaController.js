@@ -1,8 +1,16 @@
 import { Cliente } from '../models/Cliente.js';
 import { Cita } from '../models/Cita.js'
 import { combineDateAndTime, sendCitaCancelled, sendCitaConfirmed, sendCitaReceived } from '../utils/citas.js';
+import jwt from 'jsonwebtoken'
+import dotenv from 'dotenv'
+dotenv.config()
 
 
+/**
+ * Retorna la información de las citas. 
+ * En caso de 
+ * @returns 
+ */
 export const getCitas = async (req, res) => {
     let filtros = {};
 

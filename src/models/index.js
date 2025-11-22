@@ -5,8 +5,8 @@ import { ObraSocial } from "./ObraSocial.js";
 import { Cliente } from './Cliente.js';
 
 // Relaciones
-Cliente.hasMany(Cita, { foreignKey: 'usuario_id', onDelete: 'CASCADE'});
-Cita.belongsTo(Cliente, { foreignKey: 'usuario_id', onDelete: 'CASCADE'});
+Cliente.hasMany(Cita, { foreignKey: 'cliente_id', onDelete: 'CASCADE'});
+Cita.belongsTo(Cliente, { foreignKey: 'cliente_id', onDelete: 'CASCADE'});
 
 ObraSocial.hasMany(Cliente, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
 Cliente.belongsTo(ObraSocial, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
