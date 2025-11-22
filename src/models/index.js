@@ -6,9 +6,9 @@ import { Cliente } from './Cliente.js';
 
 // Relaciones
 Cliente.hasMany(Cita, { foreignKey: 'cliente_id', onDelete: 'CASCADE'});
-Cita.belongsTo(Cliente, { foreignKey: 'cliente_id', onDelete: 'CASCADE'});
+Cita.belongsTo(Cliente, { as:'cliente', foreignKey: 'cliente_id', onDelete: 'CASCADE'});
 
-ObraSocial.hasMany(Cliente, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
+ObraSocial.hasMany(Cliente, { as:'cliente', foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
 Cliente.belongsTo(ObraSocial, { foreignKey: 'obra_social_id', onDelete: 'CASCADE'});
 
 // Exportar modelos a la DB
@@ -20,3 +20,4 @@ export const syncModels = async () => {
         console.error('Error al sincronizar modelos:', error);
     }
 };
+

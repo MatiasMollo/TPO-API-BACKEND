@@ -8,11 +8,12 @@ dotenv.config()
 
 /**
  * Retorna la información de las citas. 
- * En caso de 
+ * En caso de enviarse un token JWT válido, inyecta los datos del cliente
  * @returns 
  */
 export const getCitas = async (req, res) => {
     let filtros = {};
+    let includeClientData = false;
 
     if(req.query){
         if(req.query.fecha) filtros.fecha = req.query.fecha;
@@ -21,7 +22,18 @@ export const getCitas = async (req, res) => {
         if(req.query.id) filtros.id = req.query.id
     }
 
-    const citas = await Cita.findAll({where:filtros})
+    const header = req.headers.authorization;
+    if (header && header.startsWith('Bearer ')) {
+        try {
+            const decoded = jwt.verify(header.split(' ')[1], process.env.JWT_SECRET);
+            includeClientData = true;
+        } catch (error) {}
+    }
+
+    const options = {where:filtros}
+    if(includeClientData) options.include = [{model: Cliente, as: 'cliente'}]
+
+    const citas = await Cita.findAll(options)
 
     return res.status(200).json({citas})
 }
