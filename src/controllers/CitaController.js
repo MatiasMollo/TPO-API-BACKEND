@@ -3,6 +3,7 @@ import { Cita } from '../models/Cita.js'
 import { combineDateAndTime, sendCitaCancelled, sendCitaConfirmed, sendCitaReceived } from '../utils/citas.js';
 import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
+import { ObraSocial } from '../models/ObraSocial.js';
 dotenv.config()
 
 
@@ -35,7 +36,11 @@ export const getCitas = async (req, res) => {
         options.include = [{
             model: Cliente,
             as: 'cliente',
-            ...(req.query.nombre ? { where: { nombre: req.query.nombre } } : {})
+            ...(req.query.nombre ? { where: { nombre: req.query.nombre } } : {}),
+            include: {
+                model: ObraSocial,
+                as: 'obraSocial'
+            }
         }];
     }
 
