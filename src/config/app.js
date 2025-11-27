@@ -4,13 +4,12 @@ import router from "../routes/index.js";
 import cors from "cors";
 
 dotenv.config(); // Carga de variables de sesión
-
 const app = express();
 
 // habilitar CORS
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FRONT_URL,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
